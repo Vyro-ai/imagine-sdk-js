@@ -34,9 +34,10 @@
     "http-errors": "^2.0.0"
   },
   "exports": {
+    "types": "./dist/index.d.ts",
+    "import": "./dist/index.modern.mjs",
     "require": "./dist/index.js",
-    "default": "./dist/index.modern.mjs",
-    "types": "./dist/index.d.ts"
+    "default": "./dist/index.modern.mjs"
   },
   "files": [
     "dist"
