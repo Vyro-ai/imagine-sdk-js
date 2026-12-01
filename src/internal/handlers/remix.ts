@@ -8,6 +8,7 @@ import { Result, success, error } from "../models/result";
 import { RequestClient } from "../services/client";
 import { ImageParam } from "../types/image";
 import { RemixConfig } from "../types/remix";
+import { toErr } from "../utils/response";
 
 const remix = async (
   client: RequestClient,
@@ -33,7 +34,7 @@ const remix = async (
   } = await client.fetch("v1/imagine/api/edits/remix", data);
 
   if (res.status !== Status.OK) {
-    return error(await res.data.json(), res.status);
+    return error(await toErr(res.data), res.status);
   }
 
   const r = toImage(await res.data.arrayBuffer());
