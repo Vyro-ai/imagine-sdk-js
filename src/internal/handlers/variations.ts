@@ -8,6 +8,7 @@ import { Result, success, error } from "../models/result";
 import { RequestClient } from "../services/client";
 import { ImageParam } from "../types/image";
 import { VariationConfig } from "../types/variations";
+import { toErr } from "../utils/response";
 
 const variations = async (
   client: RequestClient,
@@ -32,7 +33,7 @@ const variations = async (
   } = await client.fetch("v1/imagine/api/generations/variations", data);
 
   if (res.status !== Status.OK) {
-    return error(await res.data.json(), res.status);
+    return error(await toErr(res.data), res.status);
   }
 
   const r = toImage(await res.data.arrayBuffer());
